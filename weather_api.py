@@ -11,9 +11,9 @@ cities = {
     "tampere": (61.4978, 23.7610)
 }
 
-cache_session = requests_cache.CachedSession('.cache', expire_after=3600)
+cache_session = requests_cache.CachedSession('.cache', expire_after=3600) #Stores responses for an hour
 retry_session = retry(cache_session, retries=5, backoff_factor=0.2)
-openmeteo = openmeteo_requests.Client(session=retry_session)
+openmeteo = openmeteo_requests.Client(session=retry_session) #open meteo client
 
 @app.get("/weather/{city}")
 def get_weather(city: str):
